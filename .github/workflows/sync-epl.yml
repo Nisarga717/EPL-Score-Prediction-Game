@@ -1,0 +1,35 @@
+name: Sync FPL Data & Score Fixtures
+
+on:
+  schedule:
+    # Daily sync at 04:00 UTC (transfers, rescheduled kickoffs)
+    - cron: "0 4 * * *"
+    # Poll every 30 minutes for finished matches (Fri–Mon matchdays, plus Tue/Wed/Thu midweek)
+    - cron: "*/30 * * * *"
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+jobs:
+  sync-and-score:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync EPL teams, players & fixtures
+        if: github.event.schedule == '0 4 * * *' || github.event_name == 'workflow_dispatch'
+        run: npx tsx scripts/seed-fpl.ts
+
+      - name: Score newly finished fixtures
+        run: npx tsx scripts/score-fixtures.ts
