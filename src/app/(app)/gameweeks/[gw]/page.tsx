@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { io } from "next/cache";
 import { GameweekNav } from "@/components/layout/GameweekNav";
 import { GameweekBoard } from "@/components/fixtures/GameweekBoard";
 import {
@@ -13,6 +14,8 @@ export default async function GameweekDetailPage({
 }: {
   params: Promise<{ gw: string }>;
 }) {
+  await io();
+
   const { gw: rawGw } = await params;
   const gw = Number(rawGw);
   if (!Number.isInteger(gw) || gw < 1 || gw > 38) notFound();

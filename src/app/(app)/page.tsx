@@ -1,5 +1,6 @@
 import { GameweekNav } from "@/components/layout/GameweekNav";
 import { GameweekBoard } from "@/components/fixtures/GameweekBoard";
+import { io } from "next/cache";
 import {
   getActiveGameweek,
   getGameweekFixtures,
@@ -9,6 +10,8 @@ import {
 import { createClient } from "@/lib/supabase/server";
 
 export default async function HomePage() {
+  await io();
+
   const supabase = await createClient();
   const {
     data: { user },

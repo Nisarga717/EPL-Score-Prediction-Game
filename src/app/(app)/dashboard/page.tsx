@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { DashboardStats } from "@/components/dashboard/DashboardStats";
 import { PerformanceChart } from "@/components/dashboard/PerformanceChart";
@@ -8,6 +9,8 @@ import { predictedCorrectResult } from "@/features/dashboard/stats";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function DashboardPage() {
+  await io();
+
   const supabase = await createClient();
   const {
     data: { user },

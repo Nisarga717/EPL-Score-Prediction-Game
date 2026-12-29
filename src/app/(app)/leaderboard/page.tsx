@@ -1,10 +1,13 @@
 import {
     LeaderboardTable,
   } from "@/components/leaderboard/LeaderboardTable";
+  import { io } from "next/cache";
   import type { LeaderboardEntry } from "@/components/leaderboard/LeaderboardRow";
   import { createClient } from "@/lib/supabase/server";
   
   export default async function LeaderboardPage() {
+    await io();
+
     const supabase = await createClient();
     const {
       data: { user },

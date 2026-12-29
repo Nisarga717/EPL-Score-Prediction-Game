@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import { UserHistoryList, type HistoryItem } from "@/components/leaderboard/UserHistoryList";
 import { createClient } from "@/lib/supabase/server";
@@ -8,6 +9,8 @@ export default async function PlayerHistoryPage({
 }: {
   params: Promise<{ userId: string }>;
 }) {
+  await io();
+
   const { userId } = await params;
   const supabase = await createClient();
 
