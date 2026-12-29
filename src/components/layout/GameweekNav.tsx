@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { buttonClass } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 
 export function GameweekNav({
   currentGw,
@@ -11,39 +13,35 @@ export function GameweekNav({
   const nextGw = currentGw < totalGameweeks ? currentGw + 1 : null;
 
   return (
-    <div className="flex items-center justify-between rounded-xl border border-neutral-200 bg-white px-4 py-3">
+    <Card className="flex items-center justify-between px-5 py-4">
       <div>
-        <p className="text-xs font-medium text-neutral-500">Premier League</p>
-        <h1 className="text-lg font-bold text-neutral-900">Gameweek {currentGw}</h1>
+        <p className="text-[11px] font-medium tracking-[0.14em] text-neutral-500 uppercase">
+          Premier League
+        </p>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">Gameweek {currentGw}</h1>
       </div>
 
       <div className="flex items-center gap-2">
         {prevGw ? (
-          <Link
-            href={`/gameweeks/${prevGw}`}
-            className="rounded-lg border border-neutral-300 px-3 py-1.5 text-sm font-medium hover:bg-neutral-50"
-          >
+          <Link href={`/gameweeks/${prevGw}`} className={buttonClass("secondary")}>
             ← GW {prevGw}
           </Link>
         ) : (
-          <span className="rounded-lg border border-neutral-100 px-3 py-1.5 text-sm text-neutral-300">
+          <span className={buttonClass("secondary", "pointer-events-none opacity-40")}>
             ← Prev
           </span>
         )}
 
         {nextGw ? (
-          <Link
-            href={`/gameweeks/${nextGw}`}
-            className="rounded-lg border border-neutral-300 px-3 py-1.5 text-sm font-medium hover:bg-neutral-50"
-          >
+          <Link href={`/gameweeks/${nextGw}`} className={buttonClass("secondary")}>
             GW {nextGw} →
           </Link>
         ) : (
-          <span className="rounded-lg border border-neutral-100 px-3 py-1.5 text-sm text-neutral-300">
+          <span className={buttonClass("secondary", "pointer-events-none opacity-40")}>
             Next →
           </span>
         )}
       </div>
-    </div>
+    </Card>
   );
 }

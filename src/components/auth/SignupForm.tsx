@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { signUpAction } from "@/features/auth/actions";
+import { alertClass, Button, fieldClass, labelClass } from "@/components/ui/Button";
 
 export function SignupForm() {
   const [error, setError] = useState<string | null>(null);
@@ -18,51 +19,39 @@ export function SignupForm() {
   return (
     <form action={onSubmit} className="space-y-4">
       <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">Username</label>
+        <label className={labelClass}>Username</label>
         <input
           name="username"
           type="text"
           required
           minLength={3}
           maxLength={24}
-          className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"
+          className={fieldClass}
           placeholder="kop_predictor"
         />
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">Email</label>
+        <label className={labelClass}>Email</label>
         <input
           name="email"
           type="email"
           required
-          className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"
+          className={fieldClass}
           placeholder="you@example.com"
         />
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">Password</label>
-        <input
-          name="password"
-          type="password"
-          required
-          minLength={6}
-          className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"
-        />
+        <label className={labelClass}>Password</label>
+        <input name="password" type="password" required minLength={6} className={fieldClass} />
       </div>
 
-      {error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
-      )}
+      {error && <p className={alertClass}>{error}</p>}
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="w-full rounded-lg bg-neutral-900 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
-      >
+      <Button type="submit" disabled={isPending} className="h-11 w-full">
         {isPending ? "Creating account..." : "Create account"}
-      </button>
+      </Button>
     </form>
   );
 }

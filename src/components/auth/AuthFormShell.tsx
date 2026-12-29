@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Card } from "@/components/ui/Card";
 
 interface AuthFormShellProps {
   title: string;
@@ -21,12 +22,12 @@ export function AuthFormShell({
   children,
 }: AuthFormShellProps) {
   return (
-    <div className="w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-      <div className="mb-6 space-y-1">
-        <p className="text-xs font-semibold tracking-wide text-emerald-700 uppercase">
+    <Card className="w-full max-w-md p-8">
+      <div className="mb-6 space-y-2">
+        <p className="text-[11px] font-medium tracking-[0.14em] text-neutral-500 uppercase">
           EPL Prediction Game
         </p>
-        <h1 className="text-2xl font-bold text-neutral-900">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">{title}</h1>
         <p className="text-sm text-neutral-500">{subtitle}</p>
       </div>
 
@@ -34,10 +35,10 @@ export function AuthFormShell({
 
       <p className="mt-6 text-center text-sm text-neutral-600">
         {footerText}{" "}
-        <Link href={footerHref} className="font-semibold text-neutral-900 underline">
+        <Link href={footerHref} className="font-semibold text-ink underline-offset-2 hover:underline">
           {footerLinkLabel}
         </Link>
       </p>
-    </div>
+    </Card>
   );
 }

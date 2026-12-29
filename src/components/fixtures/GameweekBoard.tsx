@@ -21,7 +21,7 @@ export function GameweekBoard({
 
   if (fixtures.length === 0) {
     return (
-      <div className="rounded-2xl border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500">
+      <div className="rounded-2xl border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
         No fixtures found for this Gameweek.
       </div>
     );

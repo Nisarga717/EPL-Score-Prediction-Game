@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { ScorerDraft } from "@/types/prediction";
+import { fieldClass } from "@/components/ui/Button";
 import { GoalBalanceIndicator } from "./GoalBalanceIndicator";
 import { SelectedScorerRow } from "./SelectedScorerRow";
 
@@ -43,7 +44,7 @@ export function ScorerPickerSection({
   return (
     <div className="space-y-3 rounded-xl border border-neutral-200 p-4">
       <div className="flex items-center justify-between gap-2">
-        <h4 className="text-sm font-semibold text-neutral-900">{title}</h4>
+        <h4 className="text-sm font-semibold tracking-tight text-ink">{title}</h4>
         <GoalBalanceIndicator
           sideLabel={title}
           assigned={totalAssigned}
@@ -84,7 +85,7 @@ export function ScorerPickerSection({
             disabled={disabled || remaining === 0}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={`Search ${title} player to add...`}
-            className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm disabled:bg-neutral-100"
+            className={fieldClass}
           />
 
           {remaining > 0 && !disabled && (

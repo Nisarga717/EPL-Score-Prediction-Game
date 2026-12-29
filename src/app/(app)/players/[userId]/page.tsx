@@ -72,19 +72,22 @@ export default async function PlayerHistoryPage({
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-white px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-neutral-200 bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
         <div>
-          <Link href="/leaderboard" className="text-xs font-medium text-neutral-500 hover:underline">
-            ← Back to Leaderboard
+          <Link
+            href="/leaderboard"
+            className="text-[11px] font-medium tracking-[0.14em] text-neutral-500 uppercase hover:text-ink"
+          >
+            ← Leaderboard
           </Link>
-          <h1 className="text-lg font-bold text-neutral-900">@{profile.username}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink">@{profile.username}</h1>
         </div>
-        <div className="flex items-center gap-4 text-sm tabular-nums">
+        <div className="flex items-center gap-6 font-mono text-sm text-neutral-600 tabular-nums">
           <span>
-            Exact: <strong>{profile.exact_scores}</strong>
+            Exact <strong className="ml-1 text-ink">{profile.exact_scores}</strong>
           </span>
           <span>
-            Total: <strong>{profile.total_points} pts</strong>
+            Points <strong className="ml-1 text-ink">{profile.total_points}</strong>
           </span>
         </div>
       </div>

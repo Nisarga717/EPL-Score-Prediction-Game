@@ -23,17 +23,19 @@ export function SelectedScorerRow({
           type="button"
           disabled={disabled}
           onClick={() => onAdjust(-1)}
-          className="h-7 w-7 rounded border border-neutral-300 bg-white font-semibold disabled:opacity-40"
+          className="h-7 w-7 rounded-lg border border-neutral-300 bg-white text-sm font-medium text-ink transition-colors hover:bg-neutral-50 disabled:opacity-40"
           aria-label={`Remove a goal for ${scorer.playerName}`}
         >
           -
         </button>
-        <span className="w-5 text-center font-semibold tabular-nums">{scorer.goals}</span>
+        <span className="w-5 text-center font-mono text-sm font-semibold text-ink tabular-nums">
+          {scorer.goals}
+        </span>
         <button
           type="button"
           disabled={disabled || !canIncrement}
           onClick={() => onAdjust(1)}
-          className="h-7 w-7 rounded border border-neutral-300 bg-white font-semibold disabled:opacity-40"
+          className="h-7 w-7 rounded-lg border border-neutral-300 bg-white text-sm font-medium text-ink transition-colors hover:bg-neutral-50 disabled:opacity-40"
           aria-label={`Add a goal for ${scorer.playerName}`}
         >
           +

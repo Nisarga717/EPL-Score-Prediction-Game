@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { resetPasswordAction } from "@/features/auth/actions";
+import { alertClass, Button, fieldClass, labelClass } from "@/components/ui/Button";
 
 export function ResetPasswordForm() {
   const [error, setError] = useState<string | null>(null);
@@ -26,38 +27,26 @@ export function ResetPasswordForm() {
   return (
     <form action={onSubmit} className="space-y-4">
       <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">New password</label>
-        <input
-          name="password"
-          type="password"
-          required
-          minLength={6}
-          className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"
-        />
+        <label className={labelClass}>New password</label>
+        <input name="password" type="password" required minLength={6} className={fieldClass} />
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium text-neutral-700">Confirm password</label>
+        <label className={labelClass}>Confirm password</label>
         <input
           name="confirmPassword"
           type="password"
           required
           minLength={6}
-          className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"
+          className={fieldClass}
         />
       </div>
 
-      {error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
-      )}
+      {error && <p className={alertClass}>{error}</p>}
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="w-full rounded-lg bg-neutral-900 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
-      >
+      <Button type="submit" disabled={isPending} className="h-11 w-full">
         {isPending ? "Updating..." : "Update password"}
-      </button>
+      </Button>
     </form>
   );
 }

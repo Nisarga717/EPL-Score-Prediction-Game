@@ -2,21 +2,22 @@
 
 import { useTransition } from "react";
 import { signOutAction } from "@/features/auth/actions";
+import { Button } from "@/components/ui/Button";
 
 export function UserMenu({ username }: { username: string }) {
   const [isPending, startTransition] = useTransition();
 
   return (
     <div className="flex items-center gap-3">
-      <span className="text-sm font-medium text-neutral-700">@{username}</span>
-      <button
-        type="button"
+      <span className="text-sm font-medium text-white/80">@{username}</span>
+      <Button
+        variant="secondary"
         disabled={isPending}
         onClick={() => startTransition(() => void signOutAction())}
-        className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-50"
+        className="h-8 px-3 text-xs"
       >
         {isPending ? "Signing out..." : "Sign out"}
-      </button>
+      </Button>
     </div>
   );
 }
