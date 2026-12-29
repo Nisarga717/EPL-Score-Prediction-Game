@@ -10,6 +10,9 @@ export function Navbar({ username }: { username: string }) {
             EPL Predictor
           </Link>
           <nav className="flex items-center gap-5 text-sm text-white/70">
+            <Link href="/dashboard" className="hover:text-white">
+              Dashboard
+            </Link>
             <Link href="/" className="hover:text-white">
               Fixtures
             </Link>
