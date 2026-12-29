@@ -1,6 +1,6 @@
 import { config } from "dotenv";
 
-config({ path: ".env.local" });
+config({ path: ".env" });
 
 import { createAdminClient } from "../src/lib/supabase/admin";
 import { fetchFplFixtures } from "../src/lib/fpl/client";
