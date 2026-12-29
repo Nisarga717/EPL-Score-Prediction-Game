@@ -22,11 +22,11 @@ export function LeaderboardTable({
         <table className="w-full border-collapse text-left">
           <thead className="border-b border-neutral-200 bg-neutral-50 text-[11px] font-semibold tracking-[0.12em] text-neutral-500 uppercase">
             <tr>
-              <th className="px-4 py-3">Rank</th>
-              <th className="px-4 py-3">Player</th>
-              <th className="px-4 py-3 text-right">Picks</th>
-              <th className="px-4 py-3 text-right">Exact</th>
-              <th className="px-4 py-3 text-right">Points</th>
+              <th className="px-2 py-3 sm:px-4">Rank</th>
+              <th className="px-2 py-3 sm:px-4">Player</th>
+              <th className="hidden px-4 py-3 text-right sm:table-cell">Picks</th>
+              <th className="hidden px-4 py-3 text-right md:table-cell">Exact</th>
+              <th className="px-2 py-3 text-right sm:px-4">Points</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-neutral-100">

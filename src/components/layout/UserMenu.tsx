@@ -9,12 +9,14 @@ export function UserMenu({ username }: { username: string }) {
 
   return (
     <div className="flex items-center gap-3">
-      <span className="text-sm font-medium text-white/80">@{username}</span>
+      <span className="max-w-20 truncate text-xs font-medium text-white/80 sm:max-w-32 sm:text-sm md:max-w-40">
+        @{username}
+      </span>
       <Button
         variant="secondary"
         disabled={isPending}
         onClick={() => startTransition(() => void signOutAction())}
-        className="h-8 px-3 text-xs"
+        className="h-8 shrink-0 px-2.5 text-[11px] sm:px-3 sm:text-xs"
       >
         {isPending ? "Signing out..." : "Sign out"}
       </Button>

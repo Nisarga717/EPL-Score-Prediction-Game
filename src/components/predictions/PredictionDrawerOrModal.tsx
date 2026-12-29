@@ -48,8 +48,8 @@ export function PredictionDrawerOrModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="max-h-[90vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-2 sm:p-4">
+      <div className="max-h-[calc(100dvh-1rem)] w-full max-w-2xl space-y-4 overflow-y-auto overscroll-contain rounded-2xl border border-neutral-200 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:max-h-[90vh] sm:p-6">
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-[11px] font-medium tracking-[0.14em] text-neutral-500 uppercase">
@@ -102,7 +102,7 @@ export function PredictionDrawerOrModal({
 
         {message && <p className={alertClass}>{message}</p>}
 
-        <div className="flex items-center justify-end gap-3 pt-2">
+        <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
           <Button variant="secondary" onClick={onClose}>
             Cancel
           </Button>

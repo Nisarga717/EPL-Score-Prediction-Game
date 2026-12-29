@@ -8,7 +8,7 @@ export function TeamBadge({ code, shortName }: { code: number; shortName: string
       alt={`${shortName} crest`}
       width={28}
       height={28}
-      className="h-7 w-7 object-contain"
+      className="h-7 w-7 shrink-0 object-contain"
       unoptimized
     />
   );

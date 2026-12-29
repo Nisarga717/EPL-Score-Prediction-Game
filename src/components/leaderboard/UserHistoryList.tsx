@@ -33,23 +33,27 @@ export function UserHistoryList({ items }: { items: HistoryItem[] }) {
   return (
     <div className="space-y-3">
       {items.map((item) => (
-        <Card key={item.id} className="flex flex-wrap items-center justify-between gap-4 p-4">
-          <div className="space-y-1">
+        <Card key={item.id} className="space-y-3 p-3 sm:flex sm:items-center sm:justify-between sm:gap-4 sm:p-4">
+          <div className="min-w-0 flex-1 space-y-1">
             <p className="text-xs text-neutral-500">
               GW {item.fixture.gameweek} · {formatKickoffLocal(item.fixture.kickoff_time)}
             </p>
-            <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-ink">
               <TeamBadge
                 code={item.fixture.home_team.code}
                 shortName={item.fixture.home_team.short_name}
               />
-              <span>{item.fixture.home_team.name}</span>
-              <span className="rounded-lg bg-neutral-100 px-2 py-0.5 font-mono text-xs tabular-nums">
+              <span className="min-w-0 max-w-[38%] truncate sm:max-w-none">
+                {item.fixture.home_team.name}
+              </span>
+              <span className="shrink-0 rounded-lg bg-neutral-100 px-2 py-0.5 font-mono text-xs tabular-nums">
                 {item.fixture.is_finished
                   ? `${item.fixture.home_score ?? 0}–${item.fixture.away_score ?? 0}`
                   : "vs"}
               </span>
-              <span>{item.fixture.away_team.name}</span>
+              <span className="min-w-0 max-w-[38%] truncate sm:max-w-none">
+                {item.fixture.away_team.name}
+              </span>
               <TeamBadge
                 code={item.fixture.away_team.code}
                 shortName={item.fixture.away_team.short_name}
@@ -57,7 +61,7 @@ export function UserHistoryList({ items }: { items: HistoryItem[] }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 text-sm">
+          <div className="flex items-center justify-between gap-3 text-sm sm:justify-end">
             <span className="text-neutral-600">
               Pick:{" "}
               <strong className="font-mono text-ink tabular-nums">

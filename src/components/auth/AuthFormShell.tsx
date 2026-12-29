@@ -22,7 +22,7 @@ export function AuthFormShell({
   children,
 }: AuthFormShellProps) {
   return (
-    <Card className="w-full max-w-md p-8">
+    <Card className="w-full max-w-md p-5 sm:p-8">
       <div className="mb-6 space-y-2">
         <p className="text-[11px] font-medium tracking-[0.14em] text-neutral-500 uppercase">
           EPL Prediction Game

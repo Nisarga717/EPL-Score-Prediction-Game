@@ -28,18 +28,20 @@ export function FixtureCard({ fixture, prediction, onSelect }: FixtureCardProps)
         />
       </div>
 
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-        <div className="flex items-center gap-2">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <TeamBadge code={fixture.home_team.code} shortName={fixture.home_team.short_name} />
-          <span className="truncate text-sm font-semibold text-ink">{fixture.home_team.name}</span>
+          <span className="min-w-0 truncate text-xs font-semibold text-ink sm:text-sm">
+            {fixture.home_team.name}
+          </span>
         </div>
 
-        <div className="rounded-lg bg-neutral-100 px-3 py-1 font-mono text-sm font-medium text-ink tabular-nums">
+        <div className="whitespace-nowrap rounded-lg bg-neutral-100 px-2 py-1 font-mono text-xs font-medium text-ink tabular-nums sm:px-3 sm:text-sm">
           {fixture.is_finished ? `${fixture.home_score ?? 0} - ${fixture.away_score ?? 0}` : "vs"}
         </div>
 
-        <div className="flex items-center justify-end gap-2">
-          <span className="truncate text-right text-sm font-semibold text-ink">
+        <div className="flex min-w-0 items-center justify-end gap-1.5 sm:gap-2">
+          <span className="min-w-0 truncate text-right text-xs font-semibold text-ink sm:text-sm">
             {fixture.away_team.name}
           </span>
           <TeamBadge code={fixture.away_team.code} shortName={fixture.away_team.short_name} />

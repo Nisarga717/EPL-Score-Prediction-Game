@@ -12,7 +12,7 @@ export function RecentPredictions({
 
   return (
     <Card className="overflow-hidden">
-      <div className="flex items-center justify-between gap-3 border-b border-neutral-100 px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-100 px-4 py-4 sm:flex-nowrap sm:px-5">
         <div>
           <h2 className="text-base font-semibold text-ink">Recent predictions</h2>
           <p className="mt-1 text-xs text-neutral-500">Your latest match picks and results</p>
@@ -46,7 +46,7 @@ export function RecentPredictions({
             return (
               <div
                 key={prediction.id}
-                className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
+                className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5"
               >
                 <div>
                   <p className="text-xs text-neutral-500">Gameweek {prediction.gameweek}</p>

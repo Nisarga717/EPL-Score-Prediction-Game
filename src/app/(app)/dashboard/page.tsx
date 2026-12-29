@@ -84,7 +84,7 @@ export default async function DashboardPage() {
           <p className="text-[11px] font-semibold tracking-[0.16em] text-neutral-500 uppercase">
             Player dashboard
           </p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-ink">
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             Your season at a glance
           </h1>
           <p className="mt-2 text-sm text-neutral-600">

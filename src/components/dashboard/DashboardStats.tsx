@@ -9,14 +9,14 @@ export interface DashboardStat {
 
 export function DashboardStats({ stats }: { stats: DashboardStat[] }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
       {stats.map((stat) => (
-        <Card key={stat.label} className="p-5">
-          <p className="text-xs font-medium tracking-wide text-neutral-500 uppercase">
+        <Card key={stat.label} className="min-w-0 p-3 sm:p-5">
+          <p className="text-[10px] font-medium tracking-wide text-neutral-500 uppercase sm:text-xs">
             {stat.label}
           </p>
           <p
-            className={`mt-3 font-mono text-3xl font-semibold tabular-nums ${
+            className={`mt-2 font-mono text-2xl font-semibold tabular-nums sm:mt-3 sm:text-3xl ${
               stat.accent === "positive"
                 ? "text-emerald-700"
                 : stat.accent === "negative"
@@ -26,7 +26,9 @@ export function DashboardStats({ stats }: { stats: DashboardStat[] }) {
           >
             {stat.value}
           </p>
-          <p className="mt-1 text-xs text-neutral-500">{stat.detail}</p>
+          <p className="mt-1 text-[10px] leading-4 text-neutral-500 sm:text-xs sm:leading-normal">
+            {stat.detail}
+          </p>
         </Card>
       ))}
     </div>
